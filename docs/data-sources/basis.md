@@ -3,12 +3,15 @@
 page_title: "arenaml_basis Data Source - arenaml"
 subcategory: ""
 description: |-
-  
+  Fetches an existing basis by its ID.
+  A basis describes how to discover and ingest external versioned artifacts (e.g. git, s3, gcs sources) into the platform. Returns the basis kind, source template, watcher (image and run spec used to detect new versions) and optional collector configuration (used when artifact fetching is performed by a separate process), along with allowed_envs and the frozen flag.
 ---
 
 # arenaml_basis (Data Source)
 
+Fetches an existing basis by its ID.
 
+A basis describes how to discover and ingest external versioned artifacts (e.g. `git`, `s3`, `gcs` sources) into the platform. Returns the basis `kind`, `source` template, `watcher` (image and run spec used to detect new versions) and optional `collector` configuration (used when artifact fetching is performed by a separate process), along with `allowed_envs` and the `frozen` flag.
 
 
 

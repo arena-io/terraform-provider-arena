@@ -3,12 +3,15 @@
 page_title: "arenaml_user Resource - arenaml"
 subcategory: ""
 description: |-
-  user resource
+  Manages a user identity in ArenaML.
+  A user can represent a human member or a non-human principal such as a drone or agent (selected via kind). The nested config block carries authentication settings (auth) and tokens — both sensitive — along with arbitrary meta key/value pairs. Set active = false to disable the user without deleting it.
 ---
 
 # arenaml_user (Resource)
 
-user resource
+Manages a user identity in ArenaML.
+
+A user can represent a human member or a non-human principal such as a drone or agent (selected via `kind`). The nested `config` block carries authentication settings (`auth`) and `tokens` — both **sensitive** — along with arbitrary `meta` key/value pairs. Set `active = false` to disable the user without deleting it.
 
 
 

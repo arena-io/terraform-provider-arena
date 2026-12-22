@@ -106,8 +106,9 @@ func PipelineDSchema() dschema.Schema {
 	attrs := DSAttributes(pipelineAttrs())
 
 	return dschema.Schema{
-		Attributes:  attrs,
-		Description: "pipeline resource",
+		Attributes:          attrs,
+		Description:         "Fetches an existing pipeline by its ID. A pipeline groups input/output/step nodes wired together into a DAG to define a data or ML workflow on the ArenaML platform.",
+		MarkdownDescription: "Fetches an existing pipeline by its ID.\n\nA pipeline groups input/output/step nodes (`arena_input`, `arena_output`, `arena_step`) wired together into a DAG (`arena_pipeline_dag`) to define a data or ML workflow.",
 	}
 }
 
@@ -115,7 +116,8 @@ func PipelineResourceSchema() rschema.Schema {
 	attrs := ResAttributes(pipelineAttrs())
 
 	return rschema.Schema{
-		Attributes:  attrs,
-		Description: "pipeline resource",
+		Attributes:          attrs,
+		Description:         "Manages a pipeline: a container for input/output/step nodes wired together into a DAG to define a data or ML workflow. Use `disabled` to stop queueing new runs (and cancel pending ones) and `paused` to keep queueing without scheduling.",
+		MarkdownDescription: "Manages a pipeline: a container for input/output/step nodes wired together into a DAG to define a data or ML workflow.\n\nNodes are defined via `arena_input`, `arena_output` and `arena_step` and connected via `arena_pipeline_dag`. Use `disabled = true` to stop queueing new runs (and cancel pending ones), or `paused = true` to keep queueing runs without scheduling them.",
 	}
 }

@@ -170,7 +170,7 @@ func (r *stepResource) Delete(ctx context.Context, req resource.DeleteRequest, r
 		return
 	}
 
-	nodeIds := []string{data.ID.String()}
+	nodeIds := []string{data.ID.ValueString()}
 
 	payload := client.ModelPipelineNodeIDs{
 		PipelineId: data.PipelineID.ValueStringPointer(),

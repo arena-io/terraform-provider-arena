@@ -3,12 +3,12 @@
 page_title: "arenaml_pipeline_step Data Source - arenaml"
 subcategory: ""
 description: |-
-  node of type step
+  Fetches an existing step node of a pipeline by its ID, returning the parent pipeline (pipeline_id), step kind, engine and store overrides and the step's container execution config (image, command, args, env, registry auth and run spec).
 ---
 
 # arenaml_pipeline_step (Data Source)
 
-node of type step
+Fetches an existing step node of a pipeline by its ID, returning the parent pipeline (`pipeline_id`), step `kind`, engine and store overrides and the step's container execution `config` (image, command, args, env, registry auth and run spec).
 
 
 
@@ -25,7 +25,7 @@ node of type step
 - `created` (String) The timestamp when the basis was created
 - `description` (String) A description of the basis
 - `engine_id` (String) engine to use for executing this step
-- `kind` (String) id of the pipeline this step is part of
+- `kind` (String) kind of step (selects the execution runtime/driver, e.g. container)
 - `name` (String) The unique name of the basis
 - `pipeline_id` (String) id of the pipeline this step is part of
 - `store_id` (String) override for store to be used in place of default store for that env

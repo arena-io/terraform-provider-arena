@@ -3,12 +3,15 @@
 page_title: "arenaml_sensor_profile Resource - arenaml"
 subcategory: ""
 description: |-
-  Manages a sensor profile resource.
+  Manages a sensor profile: a reusable template describing the physical characteristics and interface of a class of sensors (e.g. a specific camera or LiDAR model).
+  arena_sensor resources can reference a profile via profile_id to inherit its spec and interface and avoid duplication. The model attribute must match the corresponding driver's supported model name/regex in the sensor-agent.
 ---
 
 # arenaml_sensor_profile (Resource)
 
-Manages a sensor profile resource.
+Manages a sensor profile: a reusable template describing the physical characteristics and interface of a class of sensors (e.g. a specific camera or LiDAR model).
+
+`arena_sensor` resources can reference a profile via `profile_id` to inherit its `spec` and `interface` and avoid duplication. The `model` attribute must match the corresponding driver's supported model name/regex in the sensor-agent.
 
 
 
@@ -19,13 +22,13 @@ Manages a sensor profile resource.
 
 - `model` (String) sensor model, this needs to match the driver's supported model name/regex in the sensor-agent
 - `name` (String) The unique name of the basis
-- `spec` (Attributes) sensor specification (see [below for nested schema](#nestedatt--spec))
+- `spec` (Attributes) Physical sensor characteristics (range, field-of-view, rates, power, communication, media and origin metadata) shared by all sensors derived from this profile. (see [below for nested schema](#nestedatt--spec))
 
 ### Optional
 
 - `description` (String) A description of the basis
 - `id` (String) The unique identifier for the basis
-- `interface` (Attributes) sensor interface (see [below for nested schema](#nestedatt--interface))
+- `interface` (Attributes) Default interface description (cable, device IO, sensor IO and interface kind) for sensors derived from this profile. (see [below for nested schema](#nestedatt--interface))
 - `kind` (String) sensor kind
 
 ### Read-Only

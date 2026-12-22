@@ -65,6 +65,7 @@ func (p *ArenamlProvider) Configure(ctx context.Context, req provider.ConfigureR
 
 	cl, err := NewClient(ServerURL)
 	if err != nil {
+		resp.Diagnostics.AddError("unable to create api client for for arenaml server", fmt.Sprintf("err = %s, server_url: %s", err, ServerURL))
 		tflog.Error(ctx, fmt.Sprintf("Error creating arenaml client: %s", err))
 		return
 	}

@@ -3,12 +3,12 @@
 page_title: "arenaml_drone Data Source - arenaml"
 subcategory: ""
 description: |-
-  Fetches a drone by ID.
+  Fetches an existing drone (edge device) by its ID, returning its hardware specification, associated agents and sensors, profile reference and swarm membership.
 ---
 
 # arenaml_drone (Data Source)
 
-Fetches a drone by ID.
+Fetches an existing drone (edge device) by its ID, returning its hardware specification, associated agents and sensors, profile reference and swarm membership.
 
 
 
@@ -34,7 +34,7 @@ Fetches a drone by ID.
 - `links` (String) device interface links
 - `name` (String) The unique name of the basis
 - `profile_id` (String) id of drone profile
-- `spec` (Attributes) drone device specification (see [below for nested schema](#nestedatt--spec))
+- `spec` (Attributes) Hardware specification of the drone device as reported by the control plane (CPU arch, compute, memory, storage, networks, GPU/NPU, etc.). (see [below for nested schema](#nestedatt--spec))
 - `swarm_id` (String) id of swarm the drone belongs to
 - `updated` (String) The timestamp when the basis was last updated
 - `version` (Number) The version of the basis

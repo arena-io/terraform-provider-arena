@@ -58,8 +58,9 @@ func OrgDSchema() dschema.Schema {
 	attrs := DSAttributes(orgAttrs())
 
 	return dschema.Schema{
-		Attributes:  attrs,
-		Description: "organization resource",
+		Attributes:          attrs,
+		Description:         "Fetches an existing organization by its ID. An organization is the top-level tenancy boundary in ArenaML and owns teams, users, drones and pipelines.",
+		MarkdownDescription: "Fetches an existing organization by its ID.\n\nAn organization is the top-level tenancy boundary in ArenaML and owns teams, users, drones and pipelines.",
 	}
 }
 
@@ -67,7 +68,8 @@ func OrgResourceSchema() rschema.Schema {
 	attrs := ResAttributes(orgAttrs())
 
 	return rschema.Schema{
-		Attributes:  attrs,
-		Description: "organization resource",
+		Attributes:          attrs,
+		Description:         "Manages an organization, the top-level tenancy boundary in ArenaML that owns teams, users, drones, pipelines and other resources. Deactivating an organization disables access for all members and child resources.",
+		MarkdownDescription: "Manages an organization, the top-level tenancy boundary in ArenaML that owns teams, users, drones, pipelines and other resources.\n\nSet `inactive = true` to disable access for all members and child resources without deleting the organization.",
 	}
 }

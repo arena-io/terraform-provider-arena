@@ -4507,11 +4507,11 @@
                         ]
                     },
                     "kind": {
-                        "description": "Kind holds the value of the \"kind\" field.",
+                        "description": "either kind or sensor profile must set",
                         "type": "string"
                     },
                     "model": {
-                        "description": "Model holds the value of the \"model\" field.",
+                        "description": "either model or sensor profile must set",
                         "type": "string"
                     },
                     "name": {
@@ -4585,11 +4585,11 @@
                         ]
                     },
                     "kind": {
-                        "description": "Kind holds the value of the \"kind\" field.",
+                        "description": "kind is a required field for sensor profile",
                         "type": "string"
                     },
                     "model": {
-                        "description": "Model holds the value of the \"model\" field.",
+                        "description": "model is a required field for sensor profile",
                         "type": "string"
                     },
                     "name": {
@@ -6066,6 +6066,12 @@
                     },
                     "max_units": {
                         "type": "integer"
+                    },
+                    "wings": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/schema.WingSpec"
+                        }
                     }
                 }
             },
@@ -6142,6 +6148,23 @@
                         "additionalProperties": {
                             "$ref": "#/components/schemas/schema.Token"
                         }
+                    }
+                }
+            },
+            "schema.WingSpec": {
+                "type": "object",
+                "properties": {
+                    "max_squads": {
+                        "type": "integer"
+                    },
+                    "max_units": {
+                        "type": "integer"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "squads": {
+                        "type": "string"
                     }
                 }
             },

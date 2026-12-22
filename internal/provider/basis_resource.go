@@ -258,7 +258,7 @@ func (r *basisResource) tfToAPIData(ctx context.Context, data basisResourceModel
 		if !data.Watcher.RegistryAuth.IsNull() && !data.Watcher.RegistryAuth.IsUnknown() {
 			ra, ok := helper.TfMapStrToGoMap(ctx, data.Watcher.RegistryAuth)
 			if !ok {
-				return
+				return nil, fmt.Errorf("failed to parse registry auth for basis watcher %s", data.ID)
 			}
 			basisWatcher.RegistryAuth = &ra
 		}
@@ -285,7 +285,7 @@ func (r *basisResource) tfToAPIData(ctx context.Context, data basisResourceModel
 			var runSpec map[string]interface{}
 			runSpec, err = helper.TfJSONToGoMapInterface(ctx, data.Collector.RunSpec)
 			if err != nil {
-				return nil, fmt.Errorf("failed to parse run spec of collector :\n %s %s", data.Watcher.RunSpec, err.Error())
+				return nil, fmt.Errorf("failed to parse run spec of collector :\n %s %s", data.Collector.RunSpec, err.Error())
 			}
 			basisCollector.RunSpec = &runSpec
 		}

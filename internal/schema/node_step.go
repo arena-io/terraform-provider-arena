@@ -31,12 +31,12 @@ func (ns *NodeStep) Verify() error {
 	conf := ns.Config
 	kind := ns.Kind.ValueString()
 	if kind == fixed.StepKindContainer &&
-		(conf.Image.IsNull() || conf.Image.IsUnknown() || conf.Image.String() == "") {
+		(conf.Image.IsNull() || conf.Image.IsUnknown() || conf.Image.ValueString() == "") {
 		return fmt.Errorf("step config's image field is required for docker kind")
 	}
 
 	if (kind == fixed.StepKindExec || kind == fixed.StepKindRawExec) &&
-		(conf.Command.IsNull() || conf.Command.IsUnknown() || conf.Command.String() == "") {
+		(conf.Command.IsNull() || conf.Command.IsUnknown() || conf.Command.ValueString() == "") {
 		return fmt.Errorf("step config's command field is required for %s or %s kind", fixed.StepKindExec, fixed.StepKindRawExec)
 	}
 
@@ -260,7 +260,7 @@ func nodeStepAttrs() []BaseSchema {
 			Name:     "kind",
 			AttrType: TfString,
 			Required: true,
-			Desc:     "id of the pipeline this step is part of",
+			Desc:     "kind of step (selects the execution runtime/driver, e.g. container)",
 		},
 		{
 			Name:     "store_id",
@@ -286,8 +286,9 @@ func NodeStepDSchema() dschema.Schema {
 	attrs["config"] = dsStepConfigSchema()
 
 	return dschema.Schema{
-		Attributes:  attrs,
-		Description: "node of type step",
+		Attributes:          attrs,
+		Description:         "Fetches an existing step node of a pipeline by its ID, returning the parent pipeline, step kind, engine and store overrides and the step's container execution configuration.",
+		MarkdownDescription: "Fetches an existing step node of a pipeline by its ID, returning the parent pipeline (`pipeline_id`), step `kind`, engine and store overrides and the step's container execution `config` (image, command, args, env, registry auth and run spec).",
 	}
 }
 
@@ -296,7 +297,8 @@ func NodeStepResourceSchema() rschema.Schema {
 	attrs["config"] = resStepConfigSchema()
 
 	return rschema.Schema{
-		Attributes:  attrs,
-		Description: "node of type step",
+		Attributes:          attrs,
+		Description:         "Manages a step node of a pipeline. Step nodes execute container workloads that consume artifacts from upstream input/step nodes and produce new artifacts. The `config` block specifies the container image, command/args, environment, (sensitive) registry auth and resource/run spec.",
+		MarkdownDescription: "Manages a step node of a pipeline.\n\nStep nodes execute container workloads that consume artifacts from upstream input/step nodes (wired via `arena_pipeline_dag`) and produce new artifacts. The `config` block specifies the container `image`, `command`/`args`, `env_vars`, **sensitive** `registry_auth`, optional `privileged` mode and `run_spec` (resource/driver overrides). Use `engine_id` to pin execution to a specific engine and `store_id` to override the default artifact store.",
 	}
 }

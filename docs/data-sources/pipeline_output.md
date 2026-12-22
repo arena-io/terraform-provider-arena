@@ -3,12 +3,12 @@
 page_title: "arenaml_pipeline_output Data Source - arenaml"
 subcategory: ""
 description: |-
-  node of type output
+  Fetches an existing output node of a pipeline by its ID, returning the parent pipeline (pipeline_id) and any store_id override used when persisting artifacts produced by upstream steps.
 ---
 
 # arenaml_pipeline_output (Data Source)
 
-node of type output
+Fetches an existing output node of a pipeline by its ID, returning the parent pipeline (`pipeline_id`) and any `store_id` override used when persisting artifacts produced by upstream steps.
 
 
 

@@ -15,6 +15,10 @@ import (
 
 // FromGoStrSliceToTfList convert terraform string list to go string slice
 func FromGoStrSliceToTfList(ctx context.Context, list []string) (types.List, error) {
+	if list == nil {
+		return types.ListNull(types.StringType), nil
+	}
+
 	tfList, diag := types.ListValueFrom(ctx, types.StringType, list)
 	if diag.HasError() {
 		return tfList, fmt.Errorf("%s", diag.Errors()[0].Detail())
@@ -96,7 +100,7 @@ func ConvertTfModelToApiJSON[S any, T any](ctx context.Context, source S, target
 }
 
 func ValidTFPrimitive(p reflect.Type) bool {
-	if p == tfStringType() || p == tfBoolType() || p == tfInt32Type() || p == tfInt64Type() ||
+	if p == tfStringType() || p == tfInt32Type() || p == tfInt64Type() ||
 		p == tfBoolType() || p == tfFloat32Type() || p == tfFloat64Type() {
 		return true
 	}
@@ -293,7 +297,7 @@ func TfListStrToGoSlice(ctx context.Context, tm types.List) ([]string, bool) {
 
 func TfSetStrToGoSlice(ctx context.Context, tm types.Set) ([]string, bool) {
 	if tm.IsNull() || tm.IsUnknown() {
-		return []string{}, true
+		return nil, true
 	}
 	var l []string
 	diags := tm.ElementsAs(ctx, &l, false)
@@ -361,4 +365,26 @@ func TfMapFromGoMapFloat32(ctx context.Context, gMap *map[string]float32) (types
 	}
 
 	return tfMap, nil
+}
+
+// setTfNil sets destFieldVal to the appropriate Terraform null value matching destType.
+// destFieldVal must be settable. If destType is not a known TF primitive type, this is a no-op.
+func setTfNil(destFieldVal reflect.Value, destType reflect.Type) {
+	if !destFieldVal.CanSet() {
+		return
+	}
+	switch destType {
+	case tfStringType():
+		destFieldVal.Set(reflect.ValueOf(types.StringNull()))
+	case tfBoolType():
+		destFieldVal.Set(reflect.ValueOf(types.BoolNull()))
+	case tfInt32Type():
+		destFieldVal.Set(reflect.ValueOf(types.Int32Null()))
+	case tfInt64Type():
+		destFieldVal.Set(reflect.ValueOf(types.Int64Null()))
+	case tfFloat32Type():
+		destFieldVal.Set(reflect.ValueOf(types.Float32Null()))
+	case tfFloat64Type():
+		destFieldVal.Set(reflect.ValueOf(types.Float64Null()))
+	}
 }

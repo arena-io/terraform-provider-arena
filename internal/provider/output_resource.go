@@ -59,6 +59,7 @@ func (r *outputResource) Create(ctx context.Context, req resource.CreateRequest,
 	created, err := r.upsertResource(ctx, &data)
 	if err != nil {
 		resp.Diagnostics.AddError("error saving output", "Failed to create output "+err.Error())
+		return
 	}
 
 	resp.Diagnostics.Append(resp.State.Set(ctx, created)...)
@@ -170,7 +171,7 @@ func (r *outputResource) Delete(ctx context.Context, req resource.DeleteRequest,
 		return
 	}
 
-	nodeIds := []string{data.ID.String()}
+	nodeIds := []string{data.ID.ValueString()}
 
 	payload := client.ModelPipelineNodeIDs{
 		PipelineId: data.PipelineID.ValueStringPointer(),

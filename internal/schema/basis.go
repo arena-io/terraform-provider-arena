@@ -171,7 +171,9 @@ func BasisDataSourceSchema(_ context.Context) dschema.Schema {
 	attrs["source"] = dsBasisSourceSchema()
 
 	return dschema.Schema{
-		Attributes: attrs,
+		Attributes:          attrs,
+		Description:         "Fetches an existing basis by its ID. A basis describes how to discover and ingest external versioned artifacts (e.g. git, S3, GCS sources) into the platform, returning its kind, source, watcher and collector configuration.",
+		MarkdownDescription: "Fetches an existing basis by its ID.\n\nA basis describes how to discover and ingest external versioned artifacts (e.g. `git`, `s3`, `gcs` sources) into the platform. Returns the basis `kind`, `source` template, `watcher` (image and run spec used to detect new versions) and optional `collector` configuration (used when artifact fetching is performed by a separate process), along with `allowed_envs` and the `frozen` flag.",
 	}
 }
 
@@ -339,6 +341,8 @@ func BasisResourceSchema() rschema.Schema {
 	attrs["source"] = resBasisSourceSchema()
 
 	return rschema.Schema{
-		Attributes: attrs,
+		Attributes:          attrs,
+		Description:         "Manages a basis: a definition of how to discover and ingest external versioned artifacts (e.g. git, S3, GCS sources) into the platform. The basis specifies a source template, a watcher image used to detect new versions and an optional collector configuration used when artifact fetching is heavy enough to run as a separate job.",
+		MarkdownDescription: "Manages a basis: a definition of how to discover and ingest external versioned artifacts (e.g. `git`, `s3`, `gcs` sources) into the platform.\n\nA basis specifies:\n- a `source` template describing where artifacts come from,\n- a `watcher` image and run spec used to detect new versions,\n- an optional `collector` block used when artifact fetching is heavy enough to run as a separate job (resource/time intensive).\n\nUse `allowed_envs` to limit which environments may run the watcher/collector (empty means only the primary environment is allowed) and `frozen = true` to pin to the current version and stop accepting new ones.",
 	}
 }

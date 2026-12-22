@@ -3,12 +3,15 @@
 page_title: "arenaml_drone_profile Resource - arenaml"
 subcategory: ""
 description: |-
-  Manages a drone profile resource.
+  Manages a drone profile: a reusable template that captures default hardware specification, agents and sensor profiles for a class of drones.
+  Multiple arena_drone resources can reference the same profile via profile_id to share defaults and reduce duplication.
 ---
 
 # arenaml_drone_profile (Resource)
 
-Manages a drone profile resource.
+Manages a drone profile: a reusable template that captures default hardware specification, agents and sensor profiles for a class of drones.
+
+Multiple `arena_drone` resources can reference the same profile via `profile_id` to share defaults and reduce duplication.
 
 
 
@@ -27,7 +30,7 @@ Manages a drone profile resource.
 - `kind` (String) drone kind
 - `links` (String) device interface links
 - `sensor_profiles` (Set of String) sensor profiles applied to this drones
-- `spec` (Attributes) drone device specification, values are inherited from drone profile instead if profile-id is set (see [below for nested schema](#nestedatt--spec))
+- `spec` (Attributes) Default hardware specification inherited by drones that reference this profile via `profile_id`. Individual drones may override these values. (see [below for nested schema](#nestedatt--spec))
 
 ### Read-Only
 

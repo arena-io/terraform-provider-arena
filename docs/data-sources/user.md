@@ -3,12 +3,12 @@
 page_title: "arenaml_user Data Source - arenaml"
 subcategory: ""
 description: |-
-  user resource
+  Fetches an existing user by its ID, returning the user's kind (e.g. member, drone, agent), email, active flag and config block (auth, tokens and metadata).
 ---
 
 # arenaml_user (Data Source)
 
-user resource
+Fetches an existing user by its ID, returning the user's `kind` (e.g. `member`, `drone`, `agent`), `email`, active flag and `config` block (auth, tokens and metadata).
 
 
 

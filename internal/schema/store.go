@@ -219,8 +219,9 @@ func StoreDSchema() dschema.Schema {
 	attrs["config"] = dsStoreConfigSchema()
 
 	return dschema.Schema{
-		Attributes:  attrs,
-		Description: "storage resource",
+		Attributes:          attrs,
+		Description:         "Fetches an existing artifact store by its ID, returning its kind, endpoint, base path, read-only/disabled flags and configuration (auth, spec, capacity and object limits).",
+		MarkdownDescription: "Fetches an existing artifact store by its ID, returning its `kind`, `endpoint`, `basepath`, read-only/disabled flags and `config` (auth, spec, capacity and object limits).",
 	}
 }
 
@@ -229,7 +230,8 @@ func StoreResourceSchema() rschema.Schema {
 	attrs["config"] = resStoreConfigSchema()
 
 	return rschema.Schema{
-		Attributes:  attrs,
-		Description: "storage resource",
+		Attributes:          attrs,
+		Description:         "Manages an artifact store (e.g. S3, GCS, local FS). A store provides persistent storage for pipeline inputs, step outputs and other artifacts and can be associated as a default per environment. The `config` block carries backend-specific spec and (sensitive) authentication.",
+		MarkdownDescription: "Manages an artifact store (e.g. S3, GCS, local filesystem).\n\nA store provides persistent storage for pipeline inputs, step outputs and other artifacts and can be associated as a default per environment. The `config` block carries backend-specific `spec` and **sensitive** `auth`, as well as optional `capacity_gb`, `max_objects` and `max_object_size_mb` quotas. Set `read_only = true` to prevent writes and `disabled = true` to take the store offline without deleting it.",
 	}
 }

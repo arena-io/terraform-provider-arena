@@ -3,12 +3,12 @@
 page_title: "arenaml_pipeline_input Data Source - arenaml"
 subcategory: ""
 description: |-
-  node of type input
+  Fetches an existing input node of a pipeline by its ID, returning the parent pipeline (pipeline_id), the input kind, frozen flag and any store_id override.
 ---
 
 # arenaml_pipeline_input (Data Source)
 
-node of type input
+Fetches an existing input node of a pipeline by its ID, returning the parent pipeline (`pipeline_id`), the input `kind`, `frozen` flag and any `store_id` override.
 
 
 

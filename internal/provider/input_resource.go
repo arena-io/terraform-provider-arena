@@ -61,6 +61,7 @@ func (r *inputResource) Create(ctx context.Context, req resource.CreateRequest, 
 	created, err := r.upsertResource(ctx, &data)
 	if err != nil {
 		resp.Diagnostics.AddError("error saving input", "Failed to create input "+err.Error())
+		return
 	}
 
 	resp.Diagnostics.Append(resp.State.Set(ctx, created)...)
@@ -148,7 +149,7 @@ func (r *inputResource) upsertResource(ctx context.Context, data *schema.InputNo
 
 	// Parse response to get ID
 	if apiResp.JSON200 == nil || apiResp.JSON200.Inputs == nil || len(*apiResp.JSON200.Inputs) != 1 {
-		return nil, fmt.Errorf("invalid api response , input len: \n\n%s\n", pretty.Sprint(*apiResp.JSON200))
+		return nil, fmt.Errorf("invalid api response for res = %s", pretty.Sprint(iNode))
 	}
 
 	created := (*apiResp.JSON200.Inputs)[0]
@@ -172,7 +173,7 @@ func (r *inputResource) Delete(ctx context.Context, req resource.DeleteRequest, 
 		return
 	}
 
-	nodeIds := []string{data.ID.String()}
+	nodeIds := []string{data.ID.ValueString()}
 
 	payload := client.ModelPipelineNodeIDs{
 		PipelineId: data.PipelineID.ValueStringPointer(),

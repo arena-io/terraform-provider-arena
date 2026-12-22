@@ -70,6 +70,9 @@ func (r *engineResource) Create(ctx context.Context, req resource.CreateRequest,
 
 	// Set the basic fields
 	err := helper.ConvertTfModelToApiJSON(ctx, data, &engineConfig)
+	if err != nil {
+		resp.Diagnostics.AddError("Client Error", fmt.Sprintf("API response parsing error in resource cluster manager: %s, tf-res = %+v", err, data))
+	}
 
 	// Handle spec
 	if !data.Spec.IsNull() && !data.Spec.IsUnknown() {
@@ -161,13 +164,11 @@ func (r *engineResource) Create(ctx context.Context, req resource.CreateRequest,
 	var tagDiag diag.Diagnostics
 	var tags []internalschema.Tag
 
-	if engineResp.Tags != nil {
-		tags = internalschema.ConvertTags(ctx, *engineResp.Tags)
-		data.Tags, tagDiag = types.ListValueFrom(ctx, data.Tags.ElementType(ctx), tags)
-		if tagDiag.HasError() {
-			resp.Diagnostics.Append(tagDiag...)
-			return
-		}
+	tags = internalschema.ConvertTags(ctx, *engineResp.Tags)
+	data.Tags, tagDiag = types.ListValueFrom(ctx, data.Tags.ElementType(ctx), tags)
+	if tagDiag.HasError() {
+		resp.Diagnostics.Append(tagDiag...)
+		return
 	}
 
 	// Handle spec
@@ -265,10 +266,8 @@ func (r *engineResource) Update(ctx context.Context, req resource.UpdateRequest,
 	// Set the basic fields
 	err := helper.ConvertTfModelToApiJSON(ctx, data, &engineConfig)
 	if err != nil {
-		if err != nil {
-			resp.Diagnostics.AddError("Error unmarshalling spec", fmt.Sprintf("Update : Unable to unmarshal spec: %s", err))
-			return
-		}
+		resp.Diagnostics.AddError("Error unmarshalling spec", fmt.Sprintf("Update : Unable to unmarshal spec: %s", err))
+		return
 	}
 
 	// handle the special string kind

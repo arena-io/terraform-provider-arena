@@ -63,14 +63,16 @@ func nodeOutputAttrs() []BaseSchema {
 
 func NodeOutputDSchema() dschema.Schema {
 	return dschema.Schema{
-		Attributes:  DSAttributes(nodeOutputAttrs()),
-		Description: "node of type output",
+		Attributes:          DSAttributes(nodeOutputAttrs()),
+		Description:         "Fetches an existing output node of a pipeline by its ID, returning the parent pipeline and any `store_id` override used when persisting artifacts produced by upstream steps.",
+		MarkdownDescription: "Fetches an existing output node of a pipeline by its ID, returning the parent pipeline (`pipeline_id`) and any `store_id` override used when persisting artifacts produced by upstream steps.",
 	}
 }
 
 func NodeOutputResourceSchema() rschema.Schema {
 	return rschema.Schema{
-		Attributes:  ResAttributes(nodeOutputAttrs()),
-		Description: "node of type output",
+		Attributes:          ResAttributes(nodeOutputAttrs()),
+		Description:         "Manages an output node of a pipeline. Output nodes collect artifacts produced by upstream step nodes (wired via `arena_pipeline_dag`) and persist them to an artifact store. Use `store_id` to override the default store for the current environment.",
+		MarkdownDescription: "Manages an output node of a pipeline.\n\nOutput nodes collect artifacts produced by upstream step nodes (wired via `arena_pipeline_dag`) and persist them to an artifact store. Use `store_id` to override the default store for the current environment.",
 	}
 }

@@ -3,12 +3,15 @@
 page_title: "arenaml_org Data Source - arenaml"
 subcategory: ""
 description: |-
-  organization resource
+  Fetches an existing organization by its ID.
+  An organization is the top-level tenancy boundary in ArenaML and owns teams, users, drones and pipelines.
 ---
 
 # arenaml_org (Data Source)
 
-organization resource
+Fetches an existing organization by its ID.
+
+An organization is the top-level tenancy boundary in ArenaML and owns teams, users, drones and pipelines.
 
 
 

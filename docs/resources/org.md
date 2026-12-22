@@ -3,12 +3,15 @@
 page_title: "arenaml_org Resource - arenaml"
 subcategory: ""
 description: |-
-  organization resource
+  Manages an organization, the top-level tenancy boundary in ArenaML that owns teams, users, drones, pipelines and other resources.
+  Set inactive = true to disable access for all members and child resources without deleting the organization.
 ---
 
 # arenaml_org (Resource)
 
-organization resource
+Manages an organization, the top-level tenancy boundary in ArenaML that owns teams, users, drones, pipelines and other resources.
+
+Set `inactive = true` to disable access for all members and child resources without deleting the organization.
 
 
 

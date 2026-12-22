@@ -3,12 +3,12 @@
 page_title: "arenaml_team Data Source - arenaml"
 subcategory: ""
 description: |-
-  team resource
+  Fetches an existing team by its ID, returning its parent organization (org_id), role, active flag and config (external OAuth sync_with settings and allow_cross_org policy).
 ---
 
 # arenaml_team (Data Source)
 
-team resource
+Fetches an existing team by its ID, returning its parent organization (`org_id`), `role`, active flag and `config` (external OAuth `sync_with` settings and `allow_cross_org` policy).
 
 
 

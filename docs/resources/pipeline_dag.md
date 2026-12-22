@@ -3,12 +3,15 @@
 page_title: "arenaml_pipeline_dag Resource - arenaml"
 subcategory: ""
 description: |-
-  pipeline directed acyclic graph (DAG) structure
+  Manages the wiring (directed acyclic graph) of a pipeline.
+  Each entry in input_edges defines how an arena_input node fans out to step and other input nodes, while each entry in output_edges defines how a step's output is routed to arena_output nodes and downstream inputs. The referenced pipeline and node IDs must already exist (typically declared via arena_pipeline, arena_input, arena_step, arena_output).
 ---
 
 # arenaml_pipeline_dag (Resource)
 
-pipeline directed acyclic graph (DAG) structure
+Manages the wiring (directed acyclic graph) of a pipeline.
+
+Each entry in `input_edges` defines how an `arena_input` node fans out to step and other input nodes, while each entry in `output_edges` defines how a step's output is routed to `arena_output` nodes and downstream inputs. The referenced pipeline and node IDs must already exist (typically declared via `arena_pipeline`, `arena_input`, `arena_step`, `arena_output`).
 
 
 

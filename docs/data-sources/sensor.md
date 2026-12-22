@@ -3,12 +3,12 @@
 page_title: "arenaml_sensor Data Source - arenaml"
 subcategory: ""
 description: |-
-  Fetches a sensor by ID.
+  Fetches an existing sensor by its ID, returning the model/kind, profile reference and the effective spec and interface after profile inheritance.
 ---
 
 # arenaml_sensor (Data Source)
 
-Fetches a sensor by ID.
+Fetches an existing sensor by its ID, returning the model/kind, profile reference and the effective `spec` and `interface` after profile inheritance.
 
 
 
@@ -24,12 +24,12 @@ Fetches a sensor by ID.
 - `created` (String) The timestamp when the basis was created
 - `description` (String) A description of the basis
 - `inactive` (Boolean) whether the sensor is inactive
-- `interface` (Attributes) sensor interface (see [below for nested schema](#nestedatt--interface))
+- `interface` (Attributes) Interface description for the sensor as resolved by the control plane (after applying any sensor-profile defaults). (see [below for nested schema](#nestedatt--interface))
 - `kind` (String) sensor kind
 - `model` (String) sensor model, this needs to match the driver's supported model name/regex in the sensor-agent
 - `name` (String) The unique name of the basis
 - `profile_id` (String) id of sensor profile
-- `spec` (Attributes) sensor specification (see [below for nested schema](#nestedatt--spec))
+- `spec` (Attributes) Physical sensor characteristics as resolved by the control plane (after applying any sensor-profile defaults). (see [below for nested schema](#nestedatt--spec))
 - `updated` (String) The timestamp when the basis was last updated
 - `version` (Number) The version of the basis
 

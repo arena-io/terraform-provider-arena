@@ -139,6 +139,11 @@ func (r *pipelineDagResource) upsertResource(ctx context.Context, data *schema.P
 	}
 
 	newData := &schema.PipelineDag{}
+
+	if apiResp.JSON200.PipelineId == nil {
+		return nil, fmt.Errorf("invalid api response: %s", pretty.Sprint(apiResp))
+	}
+
 	newData.PipelineID = types.StringValue(*apiResp.JSON200.PipelineId)
 
 	// Fill TF model from response

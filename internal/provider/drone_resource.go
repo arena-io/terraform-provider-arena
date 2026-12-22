@@ -70,6 +70,11 @@ func (r *droneResource) Create(ctx context.Context, req resource.CreateRequest, 
 		return
 	}
 
+	if apiResp.JSON200 == nil {
+		resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Received nil response from API for create drone %+v", apiDrone))
+		return
+	}
+
 	if apiResp.JSON200.Id == nil {
 		resp.Diagnostics.AddError("res id in response cannon be ni;", fmt.Sprintf("bad response data: %v", apiResp.JSON200))
 		return

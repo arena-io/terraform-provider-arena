@@ -3,12 +3,15 @@
 page_title: "arenaml_pipeline_step Resource - arenaml"
 subcategory: ""
 description: |-
-  node of type step
+  Manages a step node of a pipeline.
+  Step nodes execute container workloads that consume artifacts from upstream input/step nodes (wired via arena_pipeline_dag) and produce new artifacts. The config block specifies the container image, command/args, env_vars, sensitive registry_auth, optional privileged mode and run_spec (resource/driver overrides). Use engine_id to pin execution to a specific engine and store_id to override the default artifact store.
 ---
 
 # arenaml_pipeline_step (Resource)
 
-node of type step
+Manages a step node of a pipeline.
+
+Step nodes execute container workloads that consume artifacts from upstream input/step nodes (wired via `arena_pipeline_dag`) and produce new artifacts. The `config` block specifies the container `image`, `command`/`args`, `env_vars`, **sensitive** `registry_auth`, optional `privileged` mode and `run_spec` (resource/driver overrides). Use `engine_id` to pin execution to a specific engine and `store_id` to override the default artifact store.
 
 
 
@@ -18,7 +21,7 @@ node of type step
 ### Required
 
 - `config` (Attributes) configuration for the step execution (see [below for nested schema](#nestedatt--config))
-- `kind` (String) id of the pipeline this step is part of
+- `kind` (String) kind of step (selects the execution runtime/driver, e.g. container)
 - `name` (String) The unique name of the basis
 - `pipeline_id` (String) id of the pipeline this step is part of
 

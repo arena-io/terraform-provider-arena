@@ -77,14 +77,16 @@ func inputNodeAttrs() []BaseSchema {
 
 func InputNodeDSchema() dschema.Schema {
 	return dschema.Schema{
-		Attributes:  DSAttributes(inputNodeAttrs()),
-		Description: "node of type input",
+		Attributes:          DSAttributes(inputNodeAttrs()),
+		Description:         "Fetches an existing input node of a pipeline by its ID, returning the parent pipeline, the input `kind`, `frozen` flag and any `store_id` override.",
+		MarkdownDescription: "Fetches an existing input node of a pipeline by its ID, returning the parent pipeline (`pipeline_id`), the input `kind`, `frozen` flag and any `store_id` override.",
 	}
 }
 
 func InputNodeResourceSchema() rschema.Schema {
 	return rschema.Schema{
-		Attributes:  ResAttributes(inputNodeAttrs()),
-		Description: "node of type input",
+		Attributes:          ResAttributes(inputNodeAttrs()),
+		Description:         "Manages an input node of a pipeline. Input nodes feed external data (artifacts) into the pipeline DAG and are referenced by step and other input nodes via `arena_pipeline_dag`. Set `frozen = true` to pin the input to its last artifact and ignore newly collected ones.",
+		MarkdownDescription: "Manages an input node of a pipeline.\n\nInput nodes feed external data (artifacts) into the pipeline DAG and are referenced by step and other input nodes via `arena_pipeline_dag`. Set `frozen = true` to pin the input to its last artifact and ignore newly collected ones. Use `store_id` to override the default artifact store for the current environment.",
 	}
 }

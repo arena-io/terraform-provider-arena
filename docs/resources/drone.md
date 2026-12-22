@@ -3,12 +3,15 @@
 page_title: "arenaml_drone Resource - arenaml"
 subcategory: ""
 description: |-
-  Manages a drone resource.
+  Manages a drone (edge device) registered with the ArenaML control plane.
+  A drone represents a physical or virtual compute node that hosts agents and consumes sensors. It can optionally derive its hardware spec, agents and sensor profiles from an arena_drone_profile via profile_id, and be joined to a swarm via swarm_id.
 ---
 
 # arenaml_drone (Resource)
 
-Manages a drone resource.
+Manages a drone (edge device) registered with the ArenaML control plane.
+
+A drone represents a physical or virtual compute node that hosts agents and consumes sensors. It can optionally derive its hardware spec, agents and sensor profiles from an `arena_drone_profile` via `profile_id`, and be joined to a swarm via `swarm_id`.
 
 
 
@@ -30,7 +33,7 @@ Manages a drone resource.
 - `profile_id` (String) id of drone profile
 - `sensor_profiles` (Set of String) sensor profiles applied to this drones
 - `sensors` (Set of String) sensors used by this drones
-- `spec` (Attributes) drone device specification (see [below for nested schema](#nestedatt--spec))
+- `spec` (Attributes) Hardware specification for the drone device (CPU arch, compute, memory, storage, networks, GPU/NPU, etc.). When `profile_id` is set, these values are typically inherited from the referenced drone profile. (see [below for nested schema](#nestedatt--spec))
 - `swarm_id` (String) id of swarm the drone belongs to
 
 ### Read-Only

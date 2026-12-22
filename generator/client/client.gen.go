@@ -525,10 +525,10 @@ type EntSensor struct {
 	// Interface Interface holds the value of the "interface" field.
 	Interface *SchemaSensorInterface `json:"interface,omitempty"`
 
-	// Kind Kind holds the value of the "kind" field.
+	// Kind either kind or sensor profile must set
 	Kind *string `json:"kind,omitempty"`
 
-	// Model Model holds the value of the "model" field.
+	// Model either model or sensor profile must set
 	Model *string `json:"model,omitempty"`
 
 	// Name Name holds the value of the "name" field.
@@ -571,10 +571,10 @@ type EntSensorProfile struct {
 	// Interface Interface holds the value of the "interface" field.
 	Interface *SchemaSensorInterface `json:"interface,omitempty"`
 
-	// Kind Kind holds the value of the "kind" field.
+	// Kind kind is a required field for sensor profile
 	Kind *string `json:"kind,omitempty"`
 
-	// Model Model holds the value of the "model" field.
+	// Model model is a required field for sensor profile
 	Model *string `json:"model,omitempty"`
 
 	// Name Name holds the value of the "name" field.
@@ -1218,8 +1218,9 @@ type SchemaStoreConfig struct {
 // SchemaSwarmSpec defines model for schema.SwarmSpec.
 type SchemaSwarmSpec struct {
 	// ActiveQuorum min percentage of units to be connected for an active fleet e.g., 0.5 for 50%
-	ActiveQuorum *float32 `json:"active_quorum,omitempty"`
-	MaxUnits     *int     `json:"max_units,omitempty"`
+	ActiveQuorum *float32          `json:"active_quorum,omitempty"`
+	MaxUnits     *int              `json:"max_units,omitempty"`
+	Wings        *[]SchemaWingSpec `json:"wings,omitempty"`
 }
 
 // SchemaTeamConfig defines model for schema.TeamConfig.
@@ -1256,6 +1257,14 @@ type SchemaUserConfig struct {
 	Auth   *map[string]interface{} `json:"auth,omitempty"`
 	Meta   *map[string]string      `json:"meta,omitempty"`
 	Tokens *map[string]SchemaToken `json:"tokens,omitempty"`
+}
+
+// SchemaWingSpec defines model for schema.WingSpec.
+type SchemaWingSpec struct {
+	MaxSquads *int    `json:"max_squads,omitempty"`
+	MaxUnits  *int    `json:"max_units,omitempty"`
+	Name      *string `json:"name,omitempty"`
+	Squads    *string `json:"squads,omitempty"`
 }
 
 // TagsTag defines model for tags.Tag.

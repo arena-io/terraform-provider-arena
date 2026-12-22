@@ -3,12 +3,15 @@
 page_title: "arenaml_pipeline Resource - arenaml"
 subcategory: ""
 description: |-
-  pipeline resource
+  Manages a pipeline: a container for input/output/step nodes wired together into a DAG to define a data or ML workflow.
+  Nodes are defined via arena_input, arena_output and arena_step and connected via arena_pipeline_dag. Use disabled = true to stop queueing new runs (and cancel pending ones), or paused = true to keep queueing runs without scheduling them.
 ---
 
 # arenaml_pipeline (Resource)
 
-pipeline resource
+Manages a pipeline: a container for input/output/step nodes wired together into a DAG to define a data or ML workflow.
+
+Nodes are defined via `arena_input`, `arena_output` and `arena_step` and connected via `arena_pipeline_dag`. Use `disabled = true` to stop queueing new runs (and cancel pending ones), or `paused = true` to keep queueing runs without scheduling them.
 
 
 

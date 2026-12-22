@@ -373,8 +373,9 @@ func PipelineDagDSchema() dschema.Schema {
 	attrs["output_edges"] = dsOutputEdgesSchema()
 
 	return dschema.Schema{
-		Attributes:  attrs,
-		Description: "pipeline directed acyclic graph (DAG) structure",
+		Attributes:          attrs,
+		Description:         "Fetches the wiring (directed acyclic graph) of an existing pipeline, returning the set of input and output edges that connect its input, step and output nodes.",
+		MarkdownDescription: "Fetches the wiring (directed acyclic graph) of an existing pipeline, returning the set of input and output edges that connect its `arena_input`, `arena_step` and `arena_output` nodes.",
 	}
 }
 
@@ -384,7 +385,8 @@ func PipelineDagResourceSchema() rschema.Schema {
 	attrs["output_edges"] = resOutputEdgesSchema()
 
 	return rschema.Schema{
-		Attributes:  attrs,
-		Description: "pipeline directed acyclic graph (DAG) structure",
+		Attributes:          attrs,
+		Description:         "Manages the wiring (directed acyclic graph) of a pipeline. Defines how input nodes fan out to steps and other inputs, and how step outputs are routed to output and input nodes. The referenced pipeline and node IDs must already exist.",
+		MarkdownDescription: "Manages the wiring (directed acyclic graph) of a pipeline.\n\nEach entry in `input_edges` defines how an `arena_input` node fans out to step and other input nodes, while each entry in `output_edges` defines how a step's output is routed to `arena_output` nodes and downstream inputs. The referenced pipeline and node IDs must already exist (typically declared via `arena_pipeline`, `arena_input`, `arena_step`, `arena_output`).",
 	}
 }

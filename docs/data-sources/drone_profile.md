@@ -3,12 +3,12 @@
 page_title: "arenaml_drone_profile Data Source - arenaml"
 subcategory: ""
 description: |-
-  Fetches a drone profile by ID.
+  Fetches an existing drone profile by its ID, returning the default hardware specification, agents and sensor profiles applied to drones derived from it.
 ---
 
 # arenaml_drone_profile (Data Source)
 
-Fetches a drone profile by ID.
+Fetches an existing drone profile by its ID, returning the default hardware specification, agents and sensor profiles applied to drones derived from it.
 
 
 
@@ -31,7 +31,7 @@ Fetches a drone profile by ID.
 - `kind` (String) drone kind
 - `links` (String) device interface links
 - `name` (String) The unique name of the basis
-- `spec` (Attributes) drone device specification (see [below for nested schema](#nestedatt--spec))
+- `spec` (Attributes) Default hardware specification inherited by drones referencing this profile. (see [below for nested schema](#nestedatt--spec))
 - `updated` (String) The timestamp when the basis was last updated
 - `version` (Number) The version of the basis
 

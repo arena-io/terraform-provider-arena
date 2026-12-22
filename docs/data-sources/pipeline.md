@@ -3,12 +3,15 @@
 page_title: "arenaml_pipeline Data Source - arenaml"
 subcategory: ""
 description: |-
-  pipeline resource
+  Fetches an existing pipeline by its ID.
+  A pipeline groups input/output/step nodes (arena_input, arena_output, arena_step) wired together into a DAG (arena_pipeline_dag) to define a data or ML workflow.
 ---
 
 # arenaml_pipeline (Data Source)
 
-pipeline resource
+Fetches an existing pipeline by its ID.
+
+A pipeline groups input/output/step nodes (`arena_input`, `arena_output`, `arena_step`) wired together into a DAG (`arena_pipeline_dag`) to define a data or ML workflow.
 
 
 

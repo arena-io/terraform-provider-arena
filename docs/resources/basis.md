@@ -3,12 +3,22 @@
 page_title: "arenaml_basis Resource - arenaml"
 subcategory: ""
 description: |-
-  
+  Manages a basis: a definition of how to discover and ingest external versioned artifacts (e.g. git, s3, gcs sources) into the platform.
+  A basis specifies:
+  a source template describing where artifacts come from,a watcher image and run spec used to detect new versions,an optional collector block used when artifact fetching is heavy enough to run as a separate job (resource/time intensive).
+  Use allowed_envs to limit which environments may run the watcher/collector (empty means only the primary environment is allowed) and frozen = true to pin to the current version and stop accepting new ones.
 ---
 
 # arenaml_basis (Resource)
 
+Manages a basis: a definition of how to discover and ingest external versioned artifacts (e.g. `git`, `s3`, `gcs` sources) into the platform.
 
+A basis specifies:
+- a `source` template describing where artifacts come from,
+- a `watcher` image and run spec used to detect new versions,
+- an optional `collector` block used when artifact fetching is heavy enough to run as a separate job (resource/time intensive).
+
+Use `allowed_envs` to limit which environments may run the watcher/collector (empty means only the primary environment is allowed) and `frozen = true` to pin to the current version and stop accepting new ones.
 
 
 

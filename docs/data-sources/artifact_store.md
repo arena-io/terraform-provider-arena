@@ -3,12 +3,12 @@
 page_title: "arenaml_artifact_store Data Source - arenaml"
 subcategory: ""
 description: |-
-  storage resource
+  Fetches an existing artifact store by its ID, returning its kind, endpoint, basepath, read-only/disabled flags and config (auth, spec, capacity and object limits).
 ---
 
 # arenaml_artifact_store (Data Source)
 
-storage resource
+Fetches an existing artifact store by its ID, returning its `kind`, `endpoint`, `basepath`, read-only/disabled flags and `config` (auth, spec, capacity and object limits).
 
 
 

@@ -3,12 +3,15 @@
 page_title: "arenaml_pipeline_input Resource - arenaml"
 subcategory: ""
 description: |-
-  node of type input
+  Manages an input node of a pipeline.
+  Input nodes feed external data (artifacts) into the pipeline DAG and are referenced by step and other input nodes via arena_pipeline_dag. Set frozen = true to pin the input to its last artifact and ignore newly collected ones. Use store_id to override the default artifact store for the current environment.
 ---
 
 # arenaml_pipeline_input (Resource)
 
-node of type input
+Manages an input node of a pipeline.
+
+Input nodes feed external data (artifacts) into the pipeline DAG and are referenced by step and other input nodes via `arena_pipeline_dag`. Set `frozen = true` to pin the input to its last artifact and ignore newly collected ones. Use `store_id` to override the default artifact store for the current environment.
 
 
 

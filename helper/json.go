@@ -195,12 +195,11 @@ func findSourceFieldByName(sourceVal reflect.Value, sourceType reflect.Type, nam
 // convertAndSetTfField converts a source field value to the appropriate Terraform type
 func convertAndSetTfField(ctx context.Context, sourceFieldVal reflect.Value, destFieldVal reflect.Value, destType reflect.Type) bool {
 	// Handle pointer fields in source
-	isNil := false
 	if sourceFieldVal.Kind() == reflect.Ptr {
 		if sourceFieldVal.IsNil() {
 			// if source value is null then nothing need to be done as dest is already null
-			isNil = true
-			// return true
+			setTfNil(destFieldVal, destType)
+			return true
 		}
 		sourceFieldVal = sourceFieldVal.Elem()
 	}
@@ -208,22 +207,14 @@ func convertAndSetTfField(ctx context.Context, sourceFieldVal reflect.Value, des
 	switch destType {
 	case tfStringType():
 		if sourceFieldVal.Kind() == reflect.String {
-			if isNil {
-				destFieldVal.Set(reflect.ValueOf(types.StringNull()))
-			} else {
-				destFieldVal.Set(reflect.ValueOf(types.StringValue(sourceFieldVal.String())))
-			}
+			destFieldVal.Set(reflect.ValueOf(types.StringValue(sourceFieldVal.String())))
 			return true
 		}
 		tflog.Info(ctx, fmt.Sprintf("type mismatch %s %s", sourceFieldVal.Kind(), destType.String()))
 		return false
 	case tfBoolType():
 		if sourceFieldVal.Kind() == reflect.Bool {
-			if isNil {
-				destFieldVal.Set(reflect.ValueOf(types.BoolNull()))
-			} else {
-				destFieldVal.Set(reflect.ValueOf(types.BoolValue(sourceFieldVal.Bool())))
-			}
+			destFieldVal.Set(reflect.ValueOf(types.BoolValue(sourceFieldVal.Bool())))
 			return true
 		}
 		tflog.Info(ctx, fmt.Sprintf("type mismatch %s %s", sourceFieldVal.Kind(), destType.String()))
@@ -231,11 +222,7 @@ func convertAndSetTfField(ctx context.Context, sourceFieldVal reflect.Value, des
 	case tfInt64Type():
 		switch sourceFieldVal.Kind() {
 		case reflect.Int, reflect.Int32, reflect.Int64:
-			if isNil {
-				destFieldVal.Set(reflect.ValueOf(types.Int64Null()))
-			} else {
-				destFieldVal.Set(reflect.ValueOf(types.Int64Value(sourceFieldVal.Int())))
-			}
+			destFieldVal.Set(reflect.ValueOf(types.Int64Value(sourceFieldVal.Int())))
 			return true
 		default:
 			tflog.Info(ctx, fmt.Sprintf("type mismatch %s %s", sourceFieldVal.Kind(), destType.String()))
@@ -244,11 +231,7 @@ func convertAndSetTfField(ctx context.Context, sourceFieldVal reflect.Value, des
 	case tfInt32Type():
 		switch sourceFieldVal.Kind() {
 		case reflect.Int, reflect.Int32:
-			if isNil {
-				destFieldVal.Set(reflect.ValueOf(types.Int32Null()))
-			} else {
-				destFieldVal.Set(reflect.ValueOf(types.Int32Value(int32(sourceFieldVal.Int()))))
-			}
+			destFieldVal.Set(reflect.ValueOf(types.Int32Value(int32(sourceFieldVal.Int()))))
 			return true
 		default:
 			tflog.Info(ctx, fmt.Sprintf("type mismatch %s %s", sourceFieldVal.Kind(), destType.String()))
@@ -268,14 +251,6 @@ func convertAndSetTfField(ctx context.Context, sourceFieldVal reflect.Value, des
 			destFieldVal.Set(reflect.ValueOf(types.Float64Value(sourceFieldVal.Float())))
 			return true
 		default:
-			tflog.Info(ctx, fmt.Sprintf("type mismatch %s %s", sourceFieldVal.Kind(), destType.String()))
-			return false
-		}
-	case tfFloat64Type():
-		if sourceFieldVal.Kind() == reflect.Float32 {
-			destFieldVal.Set(reflect.ValueOf(types.Float32Value(float32(sourceFieldVal.Float()))))
-			return true
-		} else {
 			tflog.Info(ctx, fmt.Sprintf("type mismatch %s %s", sourceFieldVal.Kind(), destType.String()))
 			return false
 		}
@@ -346,9 +321,9 @@ func MapConvertTfToJSON[S any, T any](ctx context.Context, s map[string]S, t map
 }
 
 func MapConvertJsonToTf[S any, T any](ctx context.Context, s map[string]S, t map[string]T) {
-	for k, vTF := range s {
+	for k, jF := range s {
 		var vGo T
-		ConvertJSONStructToSimpleTF(ctx, vTF, &vGo)
+		ConvertJSONStructToSimpleTF(ctx, jF, &vGo)
 		t[k] = vGo
 	}
 }

@@ -253,9 +253,10 @@ func UserDSchema() dschema.Schema {
 	attrs := DSAttributes(UserAttrs())
 
 	return dschema.Schema{
-		Attributes:  attrs,
-		Blocks:      dsUserSchemaBlocks(),
-		Description: "user resource",
+		Attributes:          attrs,
+		Blocks:              dsUserSchemaBlocks(),
+		Description:         "Fetches an existing user by its ID, returning the user's kind (e.g. member, drone, agent), email, active flag and configuration (auth, tokens and metadata).",
+		MarkdownDescription: "Fetches an existing user by its ID, returning the user's `kind` (e.g. `member`, `drone`, `agent`), `email`, active flag and `config` block (auth, tokens and metadata).",
 	}
 }
 
@@ -263,8 +264,9 @@ func UserResourceSchema() rschema.Schema {
 	attrs := ResAttributes(UserAttrs())
 
 	return rschema.Schema{
-		Attributes:  attrs,
-		Blocks:      resUserSchemaBlocks(),
-		Description: "user resource",
+		Attributes:          attrs,
+		Blocks:              resUserSchemaBlocks(),
+		Description:         "Manages a user identity in ArenaML. A user can represent a human member or a non-human principal such as a drone or agent (selected via `kind`). The nested `config` block carries authentication settings and tokens (both sensitive) along with arbitrary metadata.",
+		MarkdownDescription: "Manages a user identity in ArenaML.\n\nA user can represent a human member or a non-human principal such as a drone or agent (selected via `kind`). The nested `config` block carries authentication settings (`auth`) and `tokens` \u2014 both **sensitive** \u2014 along with arbitrary `meta` key/value pairs. Set `active = false` to disable the user without deleting it.",
 	}
 }

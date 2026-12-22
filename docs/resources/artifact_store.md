@@ -3,12 +3,15 @@
 page_title: "arenaml_artifact_store Resource - arenaml"
 subcategory: ""
 description: |-
-  storage resource
+  Manages an artifact store (e.g. S3, GCS, local filesystem).
+  A store provides persistent storage for pipeline inputs, step outputs and other artifacts and can be associated as a default per environment. The config block carries backend-specific spec and sensitive auth, as well as optional capacity_gb, max_objects and max_object_size_mb quotas. Set read_only = true to prevent writes and disabled = true to take the store offline without deleting it.
 ---
 
 # arenaml_artifact_store (Resource)
 
-storage resource
+Manages an artifact store (e.g. S3, GCS, local filesystem).
+
+A store provides persistent storage for pipeline inputs, step outputs and other artifacts and can be associated as a default per environment. The `config` block carries backend-specific `spec` and **sensitive** `auth`, as well as optional `capacity_gb`, `max_objects` and `max_object_size_mb` quotas. Set `read_only = true` to prevent writes and `disabled = true` to take the store offline without deleting it.
 
 
 

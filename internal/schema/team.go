@@ -172,8 +172,9 @@ func TeamDSchema() dschema.Schema {
 	attrs["config"] = dsTeamConfigSchema()
 
 	return dschema.Schema{
-		Attributes:  attrs,
-		Description: "team resource",
+		Attributes:          attrs,
+		Description:         "Fetches an existing team by its ID, returning its parent organization, role, active flag and configuration (external OAuth sync settings and cross-org membership policy).",
+		MarkdownDescription: "Fetches an existing team by its ID, returning its parent organization (`org_id`), `role`, active flag and `config` (external OAuth `sync_with` settings and `allow_cross_org` policy).",
 	}
 }
 
@@ -182,7 +183,8 @@ func TeamResourceSchema() rschema.Schema {
 	attrs["config"] = resTeamConfigSchema()
 
 	return rschema.Schema{
-		Attributes:  attrs,
-		Description: "team resource",
+		Attributes:          attrs,
+		Description:         "Manages a team within an organization. A team groups users under a common role and can optionally auto-sync membership from an external OAuth/identity provider group. Use `inactive` to suspend the team without deleting it.",
+		MarkdownDescription: "Manages a team within an organization.\n\nA team groups users under a common `role` and belongs to a single org via `org_id`. The `config.sync_with` block can be used to auto-sync membership from an external OAuth/identity provider group; set `config.allow_cross_org = true` to allow users from other organizations to join. Use `inactive = true` to suspend the team without deleting it.",
 	}
 }

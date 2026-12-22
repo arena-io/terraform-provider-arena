@@ -3,12 +3,15 @@
 page_title: "arenaml_team Resource - arenaml"
 subcategory: ""
 description: |-
-  team resource
+  Manages a team within an organization.
+  A team groups users under a common role and belongs to a single org via org_id. The config.sync_with block can be used to auto-sync membership from an external OAuth/identity provider group; set config.allow_cross_org = true to allow users from other organizations to join. Use inactive = true to suspend the team without deleting it.
 ---
 
 # arenaml_team (Resource)
 
-team resource
+Manages a team within an organization.
+
+A team groups users under a common `role` and belongs to a single org via `org_id`. The `config.sync_with` block can be used to auto-sync membership from an external OAuth/identity provider group; set `config.allow_cross_org = true` to allow users from other organizations to join. Use `inactive = true` to suspend the team without deleting it.
 
 
 

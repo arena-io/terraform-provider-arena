@@ -390,38 +390,42 @@ func sensorAttrs() []BaseSchema {
 func SensorProfileResourceSchema() rschema.Schema {
 	attrs := ResAttributes(sensorProfileAttrs())
 	attrs["spec"] = rschema.SingleNestedAttribute{
-		Attributes:  ResAttributes(sensorSpecAttrs()),
-		Required:    true,
-		Description: "sensor specification",
+		Attributes:          ResAttributes(sensorSpecAttrs()),
+		Required:            true,
+		Description:         "Physical sensor characteristics (range, field-of-view, rates, power, communication, media and origin metadata) shared by all sensors derived from this profile.",
+		MarkdownDescription: "Physical sensor characteristics (range, field-of-view, rates, power, communication, media and origin metadata) shared by all sensors derived from this profile.",
 	}
 	attrs["interface"] = rschema.SingleNestedAttribute{
-		Attributes:  ResAttributes(sensorInterfaceAttrs()),
-		Optional:    true,
-		Description: "sensor interface",
+		Attributes:          ResAttributes(sensorInterfaceAttrs()),
+		Optional:            true,
+		Description:         "Default interface description (cable, device IO, sensor IO and interface kind) for sensors derived from this profile.",
+		MarkdownDescription: "Default interface description (cable, device IO, sensor IO and interface kind) for sensors derived from this profile.",
 	}
 	return rschema.Schema{
 		Attributes:          attrs,
-		Description:         "Manages a sensor profile resource.",
-		MarkdownDescription: "Manages a sensor profile resource.",
+		Description:         "Manages a sensor profile: a reusable template describing the physical characteristics and interface of a class of sensors (e.g. a specific camera or LiDAR model). Sensors can reference a profile to inherit its `spec` and `interface` and avoid duplication.",
+		MarkdownDescription: "Manages a sensor profile: a reusable template describing the physical characteristics and interface of a class of sensors (e.g. a specific camera or LiDAR model).\n\n`arena_sensor` resources can reference a profile via `profile_id` to inherit its `spec` and `interface` and avoid duplication. The `model` attribute must match the corresponding driver's supported model name/regex in the sensor-agent.",
 	}
 }
 
 func SensorProfileDSchema() dschema.Schema {
 	attrs := DSAttributes(sensorProfileAttrs())
 	attrs["spec"] = dschema.SingleNestedAttribute{
-		Attributes:  DSAttributes(sensorSpecAttrs()),
-		Computed:    true,
-		Description: "sensor specification",
+		Attributes:          DSAttributes(sensorSpecAttrs()),
+		Computed:            true,
+		Description:         "Physical sensor characteristics inherited by sensors derived from this profile.",
+		MarkdownDescription: "Physical sensor characteristics inherited by sensors derived from this profile.",
 	}
 	attrs["interface"] = dschema.SingleNestedAttribute{
-		Attributes:  DSAttributes(sensorInterfaceAttrs()),
-		Computed:    true,
-		Description: "sensor interface",
+		Attributes:          DSAttributes(sensorInterfaceAttrs()),
+		Computed:            true,
+		Description:         "Default interface description inherited by sensors derived from this profile.",
+		MarkdownDescription: "Default interface description inherited by sensors derived from this profile.",
 	}
 	return dschema.Schema{
 		Attributes:          attrs,
-		Description:         "Fetches a sensor profile by ID.",
-		MarkdownDescription: "Fetches a sensor profile by ID.",
+		Description:         "Fetches an existing sensor profile by its ID, returning the model/kind and the default `spec` and `interface` inherited by sensors that reference it.",
+		MarkdownDescription: "Fetches an existing sensor profile by its ID, returning the model/kind and the default `spec` and `interface` inherited by sensors that reference it.",
 	}
 }
 
@@ -437,38 +441,42 @@ func sensorProfileAttrs() []BaseSchema {
 func SensorResourceSchema() rschema.Schema {
 	attrs := ResAttributes(sensorAttrs())
 	attrs["spec"] = rschema.SingleNestedAttribute{
-		Attributes:  ResAttributes(sensorSpecAttrs()),
-		Optional:    true,
-		Description: "sensor specification",
+		Attributes:          ResAttributes(sensorSpecAttrs()),
+		Optional:            true,
+		Description:         "Physical sensor characteristics (range, field-of-view, rates, power, communication, media and origin metadata). Inherited from the referenced sensor profile when `profile_id` is set; values declared here override profile defaults.",
+		MarkdownDescription: "Physical sensor characteristics (range, field-of-view, rates, power, communication, media and origin metadata). Inherited from the referenced sensor profile when `profile_id` is set; values declared here override profile defaults.",
 	}
 	attrs["interface"] = rschema.SingleNestedAttribute{
-		Attributes:  ResAttributes(sensorInterfaceAttrs()),
-		Optional:    true,
-		Description: "sensor interface",
+		Attributes:          ResAttributes(sensorInterfaceAttrs()),
+		Optional:            true,
+		Description:         "Interface description for the sensor (cable, device IO, sensor IO and interface kind). Inherited from the sensor profile when `profile_id` is set.",
+		MarkdownDescription: "Interface description for the sensor (cable, device IO, sensor IO and interface kind). Inherited from the sensor profile when `profile_id` is set.",
 	}
 	return rschema.Schema{
 		Attributes:          attrs,
-		Description:         "Manages a sensor resource.",
-		MarkdownDescription: "Manages a sensor resource.",
+		Description:         "Manages a sensor attached to one or more drones. A sensor describes a physical device (e.g. camera, LiDAR, IMU) and can optionally inherit its `spec` and `interface` from an `arena_sensor_profile` via `profile_id`.",
+		MarkdownDescription: "Manages a sensor attached to one or more drones.\n\nA sensor describes a physical device (e.g. camera, LiDAR, IMU) and can optionally inherit its `spec` and `interface` from an `arena_sensor_profile` via `profile_id`. The `model` attribute must match the corresponding driver's supported model name/regex in the sensor-agent.",
 	}
 }
 
 func SensorDSchema() dschema.Schema {
 	attrs := DSAttributes(sensorAttrs())
 	attrs["spec"] = dschema.SingleNestedAttribute{
-		Attributes:  DSAttributes(sensorSpecAttrs()),
-		Computed:    true,
-		Description: "sensor specification",
+		Attributes:          DSAttributes(sensorSpecAttrs()),
+		Computed:            true,
+		Description:         "Physical sensor characteristics as resolved by the control plane (after applying any sensor-profile defaults).",
+		MarkdownDescription: "Physical sensor characteristics as resolved by the control plane (after applying any sensor-profile defaults).",
 	}
 	attrs["interface"] = dschema.SingleNestedAttribute{
-		Attributes:  DSAttributes(sensorInterfaceAttrs()),
-		Computed:    true,
-		Description: "sensor interface",
+		Attributes:          DSAttributes(sensorInterfaceAttrs()),
+		Computed:            true,
+		Description:         "Interface description for the sensor as resolved by the control plane (after applying any sensor-profile defaults).",
+		MarkdownDescription: "Interface description for the sensor as resolved by the control plane (after applying any sensor-profile defaults).",
 	}
 	return dschema.Schema{
 		Attributes:          attrs,
-		Description:         "Fetches a sensor by ID.",
-		MarkdownDescription: "Fetches a sensor by ID.",
+		Description:         "Fetches an existing sensor by its ID, returning the model/kind, profile reference and the effective `spec` and `interface` after profile inheritance.",
+		MarkdownDescription: "Fetches an existing sensor by its ID, returning the model/kind, profile reference and the effective `spec` and `interface` after profile inheritance.",
 	}
 }
 

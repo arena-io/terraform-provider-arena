@@ -3,12 +3,15 @@
 page_title: "arenaml_sensor Resource - arenaml"
 subcategory: ""
 description: |-
-  Manages a sensor resource.
+  Manages a sensor attached to one or more drones.
+  A sensor describes a physical device (e.g. camera, LiDAR, IMU) and can optionally inherit its spec and interface from an arena_sensor_profile via profile_id. The model attribute must match the corresponding driver's supported model name/regex in the sensor-agent.
 ---
 
 # arenaml_sensor (Resource)
 
-Manages a sensor resource.
+Manages a sensor attached to one or more drones.
+
+A sensor describes a physical device (e.g. camera, LiDAR, IMU) and can optionally inherit its `spec` and `interface` from an `arena_sensor_profile` via `profile_id`. The `model` attribute must match the corresponding driver's supported model name/regex in the sensor-agent.
 
 
 
@@ -25,10 +28,10 @@ Manages a sensor resource.
 - `description` (String) A description of the basis
 - `id` (String) The unique identifier for the basis
 - `inactive` (Boolean) whether the sensor is inactive
-- `interface` (Attributes) sensor interface (see [below for nested schema](#nestedatt--interface))
+- `interface` (Attributes) Interface description for the sensor (cable, device IO, sensor IO and interface kind). Inherited from the sensor profile when `profile_id` is set. (see [below for nested schema](#nestedatt--interface))
 - `model` (String) sensor model, this needs to match the driver's supported model name/regex in the sensor-agent
 - `profile_id` (String) id of sensor profile
-- `spec` (Attributes) sensor specification (see [below for nested schema](#nestedatt--spec))
+- `spec` (Attributes) Physical sensor characteristics (range, field-of-view, rates, power, communication, media and origin metadata). Inherited from the referenced sensor profile when `profile_id` is set; values declared here override profile defaults. (see [below for nested schema](#nestedatt--spec))
 
 ### Read-Only
 

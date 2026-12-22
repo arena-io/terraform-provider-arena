@@ -3,12 +3,15 @@
 page_title: "arenaml_pipeline_output Resource - arenaml"
 subcategory: ""
 description: |-
-  node of type output
+  Manages an output node of a pipeline.
+  Output nodes collect artifacts produced by upstream step nodes (wired via arena_pipeline_dag) and persist them to an artifact store. Use store_id to override the default store for the current environment.
 ---
 
 # arenaml_pipeline_output (Resource)
 
-node of type output
+Manages an output node of a pipeline.
+
+Output nodes collect artifacts produced by upstream step nodes (wired via `arena_pipeline_dag`) and persist them to an artifact store. Use `store_id` to override the default store for the current environment.
 
 
 

@@ -635,55 +635,59 @@ func droneProfileAttrs() []BaseSchema {
 func DroneResourceSchema() rschema.Schema {
 	attrs := ResAttributes(droneAttrs())
 	attrs["spec"] = rschema.SingleNestedAttribute{
-		Attributes:  ResAttributes(droneSpecAttrs()),
-		Optional:    true,
-		Description: "drone device specification",
+		Attributes:          ResAttributes(droneSpecAttrs()),
+		Optional:            true,
+		Description:         "Hardware specification for the drone device (CPU arch, compute, memory, storage, networks, GPU/NPU, etc.). When `profile_id` is set, these values are typically inherited from the referenced drone profile.",
+		MarkdownDescription: "Hardware specification for the drone device (CPU arch, compute, memory, storage, networks, GPU/NPU, etc.). When `profile_id` is set, these values are typically inherited from the referenced drone profile.",
 	}
 	return rschema.Schema{
 		Attributes:          attrs,
-		Description:         "Manages a drone resource.",
-		MarkdownDescription: "Manages a drone resource.",
+		Description:         "Manages a drone (edge device) registered with the ArenaML control plane. A drone represents a physical or virtual compute node that hosts agents and consumes sensors, and can optionally derive defaults from a drone profile and join a swarm.",
+		MarkdownDescription: "Manages a drone (edge device) registered with the ArenaML control plane.\n\nA drone represents a physical or virtual compute node that hosts agents and consumes sensors. It can optionally derive its hardware spec, agents and sensor profiles from an `arena_drone_profile` via `profile_id`, and be joined to a swarm via `swarm_id`.",
 	}
 }
 
 func DroneProfileResourceSchema() rschema.Schema {
 	attrs := ResAttributes(droneProfileAttrs())
 	attrs["spec"] = rschema.SingleNestedAttribute{
-		Attributes:  ResAttributes(droneSpecAttrs()),
-		Optional:    true,
-		Description: "drone device specification, values are inherited from drone profile instead if profile-id is set",
+		Attributes:          ResAttributes(droneSpecAttrs()),
+		Optional:            true,
+		Description:         "Default hardware specification inherited by drones that reference this profile via `profile_id`. Individual drones may override these values.",
+		MarkdownDescription: "Default hardware specification inherited by drones that reference this profile via `profile_id`. Individual drones may override these values.",
 	}
 	return rschema.Schema{
 		Attributes:          attrs,
-		Description:         "Manages a drone profile resource.",
-		MarkdownDescription: "Manages a drone profile resource.",
+		Description:         "Manages a drone profile: a reusable template that captures default hardware specification, agents and sensor profiles for a class of drones. Multiple drones can reference the same profile to share defaults and reduce duplication.",
+		MarkdownDescription: "Manages a drone profile: a reusable template that captures default hardware specification, agents and sensor profiles for a class of drones.\n\nMultiple `arena_drone` resources can reference the same profile via `profile_id` to share defaults and reduce duplication.",
 	}
 }
 
 func DroneDSchema() dschema.Schema {
 	attrs := DSAttributes(droneAttrs())
 	attrs["spec"] = dschema.SingleNestedAttribute{
-		Attributes:  DSAttributes(droneSpecAttrs()),
-		Computed:    true,
-		Description: "drone device specification",
+		Attributes:          DSAttributes(droneSpecAttrs()),
+		Computed:            true,
+		Description:         "Hardware specification of the drone device as reported by the control plane (CPU arch, compute, memory, storage, networks, GPU/NPU, etc.).",
+		MarkdownDescription: "Hardware specification of the drone device as reported by the control plane (CPU arch, compute, memory, storage, networks, GPU/NPU, etc.).",
 	}
 	return dschema.Schema{
 		Attributes:          attrs,
-		Description:         "Fetches a drone by ID.",
-		MarkdownDescription: "Fetches a drone by ID.",
+		Description:         "Fetches an existing drone (edge device) by its ID, returning its hardware specification, associated agents and sensors, profile reference and swarm membership.",
+		MarkdownDescription: "Fetches an existing drone (edge device) by its ID, returning its hardware specification, associated agents and sensors, profile reference and swarm membership.",
 	}
 }
 
 func DroneProfileDSchema() dschema.Schema {
 	attrs := DSAttributes(droneProfileAttrs())
 	attrs["spec"] = dschema.SingleNestedAttribute{
-		Attributes:  DSAttributes(droneSpecAttrs()),
-		Computed:    true,
-		Description: "drone device specification",
+		Attributes:          DSAttributes(droneSpecAttrs()),
+		Computed:            true,
+		Description:         "Default hardware specification inherited by drones referencing this profile.",
+		MarkdownDescription: "Default hardware specification inherited by drones referencing this profile.",
 	}
 	return dschema.Schema{
 		Attributes:          attrs,
-		Description:         "Fetches a drone profile by ID.",
-		MarkdownDescription: "Fetches a drone profile by ID.",
+		Description:         "Fetches an existing drone profile by its ID, returning the default hardware specification, agents and sensor profiles applied to drones derived from it.",
+		MarkdownDescription: "Fetches an existing drone profile by its ID, returning the default hardware specification, agents and sensor profiles applied to drones derived from it.",
 	}
 }
