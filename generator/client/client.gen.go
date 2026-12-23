@@ -719,6 +719,9 @@ type EntSwarm struct {
 
 	// Version Version holds the value of the "version" field.
 	Version *int `json:"version,omitempty"`
+
+	// Wings Wings holds the value of the "wings" field.
+	Wings *[]SchemaWingSpec `json:"wings,omitempty"`
 }
 
 // EntSwarmEdges defines model for ent.SwarmEdges.
@@ -1218,9 +1221,8 @@ type SchemaStoreConfig struct {
 // SchemaSwarmSpec defines model for schema.SwarmSpec.
 type SchemaSwarmSpec struct {
 	// ActiveQuorum min percentage of units to be connected for an active fleet e.g., 0.5 for 50%
-	ActiveQuorum *float32          `json:"active_quorum,omitempty"`
-	MaxUnits     *int              `json:"max_units,omitempty"`
-	Wings        *[]SchemaWingSpec `json:"wings,omitempty"`
+	ActiveQuorum *float32 `json:"active_quorum,omitempty"`
+	MaxUnits     *int     `json:"max_units,omitempty"`
 }
 
 // SchemaTeamConfig defines model for schema.TeamConfig.
@@ -1261,10 +1263,10 @@ type SchemaUserConfig struct {
 
 // SchemaWingSpec defines model for schema.WingSpec.
 type SchemaWingSpec struct {
-	MaxSquads *int    `json:"max_squads,omitempty"`
-	MaxUnits  *int    `json:"max_units,omitempty"`
-	Name      *string `json:"name,omitempty"`
-	Squads    *string `json:"squads,omitempty"`
+	MaxSquads *int      `json:"max_squads,omitempty"`
+	MaxUnits  *int      `json:"max_units,omitempty"`
+	Name      *string   `json:"name,omitempty"`
+	Squads    *[]string `json:"squads,omitempty"`
 }
 
 // TagsTag defines model for tags.Tag.

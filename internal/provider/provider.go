@@ -90,6 +90,7 @@ func (p *ArenamlProvider) Resources(ctx context.Context) []func() resource.Resou
 		NewSensorResource,
 		NewSensorProfileResource,
 		NewDroneResource,
+		NewSwarmResource,
 		NewDroneProfileResource,
 	}
 }
@@ -109,6 +110,7 @@ func (p *ArenamlProvider) DataSources(ctx context.Context) []func() datasource.D
 		NewSensorDataSource,
 		NewSensorProfileDataSource,
 		NewDroneDataSource,
+		NewSwarmDataSource,
 		NewDroneProfileDataSource,
 	}
 }

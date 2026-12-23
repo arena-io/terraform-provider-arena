@@ -4804,6 +4804,13 @@
                     "version": {
                         "description": "Version holds the value of the \"version\" field.",
                         "type": "integer"
+                    },
+                    "wings": {
+                        "description": "Wings holds the value of the \"wings\" field.",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/schema.WingSpec"
+                        }
                     }
                 }
             },
@@ -6066,12 +6073,6 @@
                     },
                     "max_units": {
                         "type": "integer"
-                    },
-                    "wings": {
-                        "type": "array",
-                        "items": {
-                            "$ref": "#/components/schemas/schema.WingSpec"
-                        }
                     }
                 }
             },
@@ -6164,7 +6165,10 @@
                         "type": "string"
                     },
                     "squads": {
-                        "type": "string"
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
                     }
                 }
             },
